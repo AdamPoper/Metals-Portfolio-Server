@@ -15,17 +15,17 @@ export const pool = mysql2.createPool({
 export class Persistence {
 
     static async selectEntitiesByNamedQuery<T extends GenericEntity>(query: string, args?: Array<any>): Promise<Array<T>> {
-        const [results] = await pool.execute(query, args);
+        const [results] = await this.getExecuter().execute(query, args);
         return results as T[];
     }
 
     static async selectEntityByNamedQuery<T extends GenericEntity>(query: string, args?: Array<any>): Promise<T> {
-        const [results] = await pool.execute(query, args);
+        const [results] = await this.getExecuter().execute(query, args);
         return (results as T[])[0] as T;
     }
 
     static async selectEntitiesByNamedQueryPaged<T extends GenericEntity>(query: string, pageSize: number, pageNumber: number, args?: Array<any>): Promise<Array<T>> {
-        const [results] = await pool.execute(query, args);
+        const [results] = await this.getExecuter().execute(query, args);
         const start = pageSize * pageNumber;
         const end = start + pageSize;
         return (results as T[]).slice(start, end);
@@ -33,7 +33,7 @@ export class Persistence {
 
     static async selectEntityById<T extends GenericEntity>(className: string, id: number): Promise<T | null> {
         const query = `SELECT * FROM ${className} WHERE id = ?;`;
-        const [results] = await pool.execute(query, [id]);
+        const [results] = await this.getExecuter().execute(query, [id]);
         return (results as T[])[0] as T;
     }
 
