@@ -4,12 +4,17 @@ import Position, { POSITION_TABLE_NAME, PositionQueries } from "../entity/positi
 import { TimeSeriesService } from '../services/time-series.service';
 import { LIQUIDATION_ACTION_TABLE_NAME, LiquidationAction } from '../entity/liquidation-action';
 
+// The update runs in the background, so a failure is logged rather than failing the request
+const logTimeSeriesError = (error: unknown) => {
+    console.error('Error updating time series:', error);
+};
+
 const addPosition = async (req: Request, res: Response) => {
     const position: Position = req.body;
     try {
         const [result] = await Persistence.persistEntity<Position>(POSITION_TABLE_NAME, position);
         const newPosition = await Persistence.selectEntityById<Position>(POSITION_TABLE_NAME, (result as any).insertId);
-        TimeSeriesService.updateTimeSeries();
+        TimeSeriesService.updateTimeSeries().catch(logTimeSeriesError);
         res.status(200).json(newPosition);
     } catch (error) {
         if (error instanceof Error) {
@@ -60,7 +65,7 @@ const addLiquidationAction = async (req: Request, res: Response) => {
         );
     });
 
-    TimeSeriesService.updateTimeSeries();
+    TimeSeriesService.updateTimeSeries().catch(logTimeSeriesError);
     res.status(200).json({message: `Position with id ${positionId} updated successfully`});
 }
 

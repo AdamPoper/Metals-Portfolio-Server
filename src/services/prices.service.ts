@@ -24,7 +24,7 @@ export class PricesService {
             gold,
             silver
         };
-        this.persistToDB(spotPrices);
+        await this.persistToDB(spotPrices);
         return spotPrices;
     }
 
@@ -43,7 +43,7 @@ export class PricesService {
                 silverSnap.price = spotPrices.silver;
                 silverSnap.metal_timestamp = now;
             }
-            Persistence.transactional(async() => {
+            await Persistence.transactional(async() => {
                 if (goldSnap) {
                     await Persistence.updateEntity(METAL_SNAPSHOT_TABLE_NAME, goldSnap);
                 }
@@ -68,7 +68,7 @@ export class PricesService {
             metal_timestamp: now
         } as MetalSnapshot;
 
-        Persistence.transactional(async() => {
+        await Persistence.transactional(async() => {
             await Persistence.persistEntity(METAL_SNAPSHOT_TABLE_NAME, goldSnapshot);
             await Persistence.persistEntity(METAL_SNAPSHOT_TABLE_NAME, silverSnapshot);
         });
