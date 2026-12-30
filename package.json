@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "ts-node src/index.ts",
     "build": "tsc",
-    "start": "ts-node dist/index.js"
+    "start": "ts-node dist/index.js",
+    "backfill": "ts-node src/scripts/backfill-snapshots.ts"
   },
   "author": "Adam Poper",
   "license": "MIT",
