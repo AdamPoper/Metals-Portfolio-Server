@@ -17,6 +17,9 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// this doesn't need authentication
+app.use('/health', healthRoutes);
+
 const authMiddleware = basicAuth({
     users: {
         'apoper': process.env.METALS_PORTFOLIO_PASSWORD!
@@ -29,7 +32,6 @@ app.use('/auth', authRoutes);
 app.use('/positions', positionRoutes);
 app.use('/time-series', timeSeriesRoutes);
 app.use('/prices', pricesRoutes);
-app.use('/health', healthRoutes);
 
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
