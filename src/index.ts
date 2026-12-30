@@ -6,6 +6,7 @@ import positionRoutes from './routes/position-routes';
 import timeSeriesRoutes from './routes/time-series-routes';
 import pricesRoutes from './routes/prices-routes';
 import authRoutes from './routes/auth-routes';
+import healthRoutes from './routes/health-routes';
 import { TimeSeriesService } from './services/time-series.service';
 import basicAuth from 'express-basic-auth';
 
@@ -28,6 +29,7 @@ app.use('/auth', authRoutes);
 app.use('/positions', positionRoutes);
 app.use('/time-series', timeSeriesRoutes);
 app.use('/prices', pricesRoutes);
+app.use('/health', healthRoutes);
 
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
